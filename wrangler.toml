@@ -1,0 +1,8 @@
+name = "jurnal-ibadah-menulis"
+compatibility_date = "2026-12-29"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jurnal-ibadah-db"
+database_id = "486dc0cb-3e6e-4feb-92b3-182f84b9be81"
