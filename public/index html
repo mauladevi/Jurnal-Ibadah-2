@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jurnal Ibadah &amp; Menulis</title>
+  <meta name="description" content="Jurnal harian ibadah dan menulis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <h1>Jurnal Ibadah &amp; Menulis</h1>
+      <p class="sub" id="sub">Memuat…</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-tab="ibadah" aria-selected="true">Ibadah</button>
+      <button class="tab" role="tab" data-tab="menulis" aria-selected="false">Menulis</button>
+      <button class="tab" role="tab" data-tab="admin" aria-selected="false">Admin</button>
+    </nav>
+
+    <!-- Name sign-in (shared by Ibadah & Menulis) -->
+    <section class="card" id="login" hidden>
+      <form id="loginForm">
+        <label class="q" for="nameInput">Halo! Siapa namamu?</label>
+        <input id="nameInput" class="input" placeholder="Nama" autocomplete="name" maxlength="60" required />
+        <button class="btn primary" type="submit">Mulai</button>
+        <p class="err" id="loginErr" hidden></p>
+      </form>
+    </section>
+
+    <section id="studentArea" hidden>
+      <div class="hello">
+        <span>Assalamu'alaikum, <b id="helloName"></b></span>
+        <button class="link" id="logout" type="button">Ganti nama</button>
+      </div>
+
+      <div class="card notice" id="notStarted" hidden></div>
+
+      <div id="dayArea">
+        <div class="days" id="days" aria-label="Pilih hari"></div>
+
+        <div id="panel-ibadah" class="panel">
+          <div class="card">
+            <div class="row between">
+              <h2 id="ibadahTitle">Ibadah hari ini</h2>
+              <span class="pill" id="ibadahCount">0/9</span>
+            </div>
+            <div class="bar"><span id="ibadahBar"></span></div>
+            <ul class="checks" id="checks"></ul>
+            <p class="status" id="ibadahStatus"></p>
+          </div>
+          <div class="card">
+            <h2>Rekap</h2>
+            <div class="stats" id="stats"></div>
+          </div>
+        </div>
+
+        <div id="panel-menulis" class="panel" hidden>
+          <div class="card">
+            <p class="label">Topik <span id="writeDay"></span></p>
+            <p class="prompt" id="promptText"></p>
+            <textarea id="writing" class="input area" rows="10" placeholder="Tulis ceritamu di sini…" maxlength="20000"></textarea>
+            <div class="row between">
+              <span class="muted" id="wordCount">0 kata</span>
+              <button class="btn primary small" id="saveWriting" type="button">Submit Jawaban</button>
+            </div>
+            <p class="status" id="writeStatus"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin -->
+    <section id="panel-admin" class="panel" hidden>
+      <div class="card" id="adminLogin">
+        <form id="adminForm">
+          <label class="q" for="pinInput">PIN Admin</label>
+          <input id="pinInput" class="input" type="password" inputmode="numeric" placeholder="Masukkan PIN" autocomplete="current-password" required />
+          <button class="btn primary" type="submit">Masuk</button>
+          <p class="err" id="adminErr" hidden></p>
+        </form>
+      </div>
+
+      <div id="adminArea" hidden>
+        <div class="card">
+          <div class="row between">
+            <h2>Pengaturan</h2>
+            <button class="link" id="adminLogout" type="button">Keluar</button>
+          </div>
+          <form class="row" id="startForm">
+            <label class="grow" for="startInput">Tanggal mulai tugas</label>
+            <input type="date" id="startInput" class="input date" required />
+            <button class="btn small" type="submit">Simpan</button>
+          </form>
+          <p class="status" id="startStatus"></p>
+        </div>
+
+        <div class="card">
+          <h2>Rekap Siswa</h2>
+          <p class="muted" id="adminEmpty" hidden>Belum ada siswa yang mengisi.</p>
+          <div class="tablewrap"><table class="grid" id="grid"></table></div>
+          <p class="muted small-note">Angka = ibadah tercentang (dari 9). ✎ = sudah menulis. Klik nama untuk melihat detail.</p>
+        </div>
+
+        <div class="card" id="detail" hidden>
+          <div class="row between">
+            <h2 id="detailName"></h2>
+            <button class="link danger" id="deleteStudent" type="button">Hapus siswa</button>
+          </div>
+          <div id="detailBody"></div>
+        </div>
+
+        <div class="card">
+          <h2>Topik Menulis</h2>
+          <p class="muted">Kosongkan untuk memakai topik bawaan.</p>
+          <div id="promptList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
